@@ -26,8 +26,8 @@ Les 5 conteneurs doivent être `Up`.
 
 Remplacer `IP_VM` par l'IP de la VM (`ip a`).
 
-- WordPress : `http://IP_VM:8080` (le compte admin se crée au premier accès)
-- Zabbix : `http://IP_VM:8081` (identifiant `Admin`, mot de passe `zabbix`)
+- WordPress : `http://192.168.20.122:8080` (le compte admin se crée au premier accès)
+- Zabbix : `http://192.168.20.122:8081` (identifiant `Admin`, mot de passe `zabbix`)
 
 Mapping des ports : `8080:80` pour WordPress, `8081:8080` pour Zabbix (port de la VM : port du conteneur). Les bases de données ne sont pas accessibles depuis l'extérieur.
 
