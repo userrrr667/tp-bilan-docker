@@ -63,12 +63,10 @@ Version Docker :
 
 On décrit tous les conteneurs dans un seul fichier docker-compose.yml, ce qui permet de tout lancer avec une seule commande.
 
-![image.png](TP%20%E2%80%93%20Bilan%20interm%C3%A9diaire%20SISR%20(Docker,%20WordPress,%20/image%209.png)
+<img width="462" height="36" alt="image 9" src="https://github.com/user-attachments/assets/390b990b-d156-4397-9d32-ec359af139fe" />
+
 
 ### Contenu du fichier docker-compose.yml
-
-<img width="479" height="39" alt="image" src="https://github.com/user-attachments/assets/1aaab4d9-9a66-4064-9cf6-ab5f5f918f97" />
-
 
 <img width="817" height="766" alt="image 10" src="https://github.com/user-attachments/assets/b6f671b4-3ef5-474d-80ff-06a1eb3b69e1" />
 
@@ -221,3 +219,42 @@ git clone réussi sur la VM de test
 
 <img width="1282" height="207" alt="image 31" src="https://github.com/user-attachments/assets/3f5c893b-cf29-4a0b-bde9-9fcb13534b1c" />
 
+
+---
+
+## Utilisation et exploitation du projet
+
+### Installation en root sur une VM Debian 12 
+
+```bash
+apt update && apt install -y git
+git clone https://github.com/userrrr667/tp-bilan-docker.git
+cd tp-bilan-docker
+./install_docker.sh
+docker compose up -d
+docker compose ps
+```
+
+- `git clone` : récupère le projet depuis GitHub.
+- `./install_docker.sh` : installe Docker et Docker Compose (dernière version).
+- `docker compose up -d` : télécharge les images et lance les 5 conteneurs en arrière-plan.
+- `docker compose ps` : vérifie que les 5 conteneurs sont `Up`.
+
+### Accès
+
+Remplacer `IP_VM` par l'IP de la VM "ip a"
+
+- WordPress : `http://IP de la VM:8080` (le compte admin se crée au premier accès)
+- Zabbix : `http://IP de la VM:8081` (identifiant `Admin`, mot de passe `zabbix`)
+
+Mapping des ports : `8080:80` pour WordPress, `8081:8080` pour Zabbix 
+
+Au premier lancement, Zabbix met 1 à 2 minutes à créer sa base avant d'être disponible.
+
+### Commandes utiles (dans le dossier du projet)
+
+- `docker compose ps` : état des conteneurs
+- `docker compose logs zabbix-server` : logs d'un service
+- `docker compose stop` / `docker compose start` : arrêter / redémarrer les conteneurs
+- `docker compose down` : supprimer les conteneurs (les données sont perdues)
+- Après un redémarrage de la VM : `docker compose up -d` pour relancer
